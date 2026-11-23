@@ -8,4 +8,3 @@ An Event Management System (EMS) is a software platform or framework designed to
 
 
 
-
