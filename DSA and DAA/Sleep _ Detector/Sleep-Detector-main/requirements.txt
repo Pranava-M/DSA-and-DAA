@@ -1,0 +1,5 @@
+flask>=3.0
+opencv-python>=4.8
+numpy>=1.24,<2
+# mediapipe 0.10.30+ removed the mp.solutions API this project uses — keep it pinned (Python 3.9–3.12)
+mediapipe==0.10.21

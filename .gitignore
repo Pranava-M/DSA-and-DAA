@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+# Java
+*.class
+out/
+bin/
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
