@@ -162,6 +162,8 @@ class RedBlackTree:
     
     def find_min(self):
         """Find card with minimum value - Time: O(log n), Space: O(1)"""
+        if self.root == self.NIL:
+            return None
         current = self.root
         while current.left != self.NIL:
             current = current.left
@@ -169,6 +171,8 @@ class RedBlackTree:
     
     def find_max(self):
         """Find card with maximum value - Time: O(log n), Space: O(1)"""
+        if self.root == self.NIL:
+            return None
         current = self.root
         while current.right != self.NIL:
             current = current.right

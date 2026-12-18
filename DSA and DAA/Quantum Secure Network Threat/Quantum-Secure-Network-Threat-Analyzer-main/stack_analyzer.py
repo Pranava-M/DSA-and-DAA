@@ -46,7 +46,9 @@ class ThreatStackAnalyzer:
             'MEDIUM': 0,
             'LOW': 0
         }
-        self.lock = threading.Lock()
+        # Re-entrant: methods that hold the lock call other locked methods (find_alert, get_queue_stats...).
+        # A plain Lock deadlocks there and froze the GUI's structure view.
+        self.lock = threading.RLock()
         
     def push_alert(self, threat_info):
         """Push a new alert onto the stack"""
