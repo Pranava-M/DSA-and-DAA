@@ -33,7 +33,9 @@ class PacketQueueManager:
         self.processed_packets = []
         self.packet_stats = defaultdict(int)
         self.threat_packets = []
-        self.lock = threading.Lock()
+        # Re-entrant: methods that hold the lock call other locked methods (find_alert, get_queue_stats...).
+        # A plain Lock deadlocks there and froze the GUI's structure view.
+        self.lock = threading.RLock()
         self.processing = False
         
         # Statistics
@@ -186,6 +188,7 @@ class PacketQueueManager:
                 'queue_utilization': (len(self.standard_queue) + len(self.priority_queue)) / self.max_size
             }
             stats.update(self.packet_stats)
+            stats.setdefault('threats_detected', 0)
             return stats
             
     def clear_processed(self, older_than=3600):

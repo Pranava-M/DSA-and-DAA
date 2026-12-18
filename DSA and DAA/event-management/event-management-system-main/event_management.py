@@ -480,10 +480,11 @@ class Workshop:
         return None
 
 class WorkshopSeries:
-    def __init__(self, name, description="", workshops=[]):
+    def __init__(self, name, description="", workshops=None):
         self.name = name
         self.description = description
-        self.workshops = workshops
+        # A fresh list per series: a shared default list made every series see every other's workshops.
+        self.workshops = list(workshops) if workshops else []
         self.participants = set()
         self.completion_certificate = False
 

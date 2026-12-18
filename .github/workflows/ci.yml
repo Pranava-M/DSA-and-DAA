@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python data-structure tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  java:
+    name: Compile Java projects
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Compile each Flood-It program on its own
+        run: |
+          set -e
+          for dir in "DSA and DAA/Flood-it/Flood_it_final-main" "DSA and DAA/Flood-it (basic)/Flood-it-main"; do
+            for f in "$dir"/*.java; do
+              echo "javac $f"
+              javac -d "$(mktemp -d)" "$f"
+            done
+          done

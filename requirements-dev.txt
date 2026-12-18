@@ -1,0 +1,8 @@
+# Everything the tests need (Python 3.9-3.12; mediapipe 0.10.21 has no 3.13 build)
+pytest>=8
+matplotlib>=3.7
+networkx>=3.0
+numpy>=1.24,<2
+flask>=3.0
+opencv-python-headless>=4.8
+mediapipe==0.10.21

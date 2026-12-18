@@ -6,7 +6,7 @@ than taken from a library, so the behaviour and complexity of the technique are 
 
 | Project | What it demonstrates | Language |
 | --- | --- | --- |
-| [Battle of the Highest Card](DSA%20and%20DAA/Battle-of-the-Highest-Card-main) | A multiplayer card game whose hands are stored in a **Red-Black Tree** written from scratch, with rotations and recolouring for O(log n) insert, delete and maximum. Tkinter GUI. | Python |
+| [Battle of the Highest Card](DSA%20and%20DAA/Battle-of-the-Highest-Card-main) | A multiplayer card game whose hands are stored in a **Red-Black Tree** written from scratch, with rotations and recolouring for O(log n) insertion and min/max lookup. Tkinter GUI. | Python |
 | [Flood-It Algorithm Solver](DSA%20and%20DAA/Flood-it/Flood_it_final-main) | The Flood-It puzzle solved four ways — **greedy (bucket sort + BFS), divide and conquer, backtracking and dynamic programming** — side by side, with an algorithm report and a visual decision tree. | Java (Swing) |
 | [Flood-It, Simon style](DSA%20and%20DAA/Flood-it%20(basic)/Flood-it-main) | The playable version of the puzzle: BFS flood fill, move counter, win detection and configurable grid size. | Java (Swing) |
 | [Quantum-Secure Network Threat Analyzer](DSA%20and%20DAA/Quantum%20Secure%20Network%20Threat/Quantum-Secure-Network-Threat-Analyzer-main) | A Tkinter dashboard that simulates network traffic and flags threats, with **graphs (NetworkX), hash tables, stacks, queues and trees** each in its own module. | Python |
@@ -28,6 +28,18 @@ python main.py                    # or app.py / event_management.py
 # Java projects — each solver file is a standalone program, so compile one at a time
 javac FloodItPro.java && java FloodItPro    # also FloodItAll, FloodItBt, FloodItDP, FloodItSimonStyle
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt     # Python 3.9–3.12
+python -m pytest -q
+```
+
+The tests check the hand-written data structures against their definitions — Red-Black Tree properties over
+thousands of random insertions, AVL balance through inserts and deletes, Bloom filter, trie, LRU cache, priority
+queue and the workshop waitlist — plus deadlock regressions for the threat analyzer and the sleep detector's
+eye-aspect-ratio maths. CI also compiles every Java program.
 
 ## Repository structure
 
